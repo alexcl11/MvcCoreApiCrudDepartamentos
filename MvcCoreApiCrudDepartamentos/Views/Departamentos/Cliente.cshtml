@@ -1,0 +1,81 @@
+﻿@section Scripts{
+    <script src="~/js/serviceApiDepartamentos.js"></script>
+    <script>
+        //let url = "https://apicorecruddepartamentosacl.azurewebsites.net/";
+
+        $(document).ready(function(){
+            loadDepartamentos();
+            $("#btnCrear").click(function(){
+                let id = $("#cajaid").val();
+                let nombre = $("#cajanombre").val();
+                let localidad = $("#cajalocalidad").val();
+
+                createDepartamentoAsync(id, nombre, localidad, function(){
+                    loadDepartamentos();
+                });
+            })
+            $("#btnModificar").click(function(){
+                let id = $("#cajaid").val();
+                let nombre = $("#cajanombre").val();
+                let localidad = $("#cajalocalidad").val();
+                
+                updateDepartamentoAsync(id, nombre, localidad, function(){
+                    loadDepartamentos();
+                })
+            })
+            $("#btnEliminar").click(function(){
+                let id = parseInt($("#cajaid").val());
+                let request = "api/departamentos/"+id
+                
+                deleteDepartamentoAsync(id, function(){
+                    loadDepartamentos();
+                });
+            })
+
+        })
+
+        function loadDepartamentos() {
+            getDepartamentosAsync(function(data){
+                let html = "";
+                $.each(data, function (index, departamento) {
+                    html += "<tr>";
+                    html += "<td>" + departamento.idDepartamento + "</td>";
+                    html += "<td>" + departamento.nombre + "</td>";
+                    html += "<td>" + departamento.localidad + "</td>";
+                    html += "</tr>";
+                })
+                $("#tablaDepartamentos tbody").html(html);
+            })
+        }
+        
+    </script>
+}
+
+<form>
+    <label>ID Departamento</label>
+    <input type="text" id="cajaid" class="form-control" />
+    <label>Nombre</label>
+    <input type="text" id="cajanombre" class="form-control" />
+    <label>Localidad</label>
+    <input type="text" id="cajalocalidad" class="form-control" />
+    <button type="button" class="btn btn-primary" id="btnCrear">
+        Crear
+    </button>
+    <button type="button" class="btn btn-success" id="btnModificar">
+        Modificar
+    </button>
+    <button type="button" class="btn btn-danger" id="btnEliminar">
+        Eliminar
+    </button>
+</form>
+
+<h1>Api Departamentos Client</h1>
+<hr />
+<table class="table table-active" id="tablaDepartamentos">
+    <thead>
+        <th>Id Departamento</th>
+        <th>Nombre</th>
+        <th>Localidad</th>
+    </thead>
+    <tbody></tbody>
+</table>
